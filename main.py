@@ -8,14 +8,13 @@ OUT_PATH = Path("out")
 class RuleData(TypedDict):
     color: str
     mult: float
-    div: float
     offset: float
     processor: Callable[[float], int]
 
 
 RULES: list[RuleData] = [
-    {"color": "red", "mult": 30, "div": 100, "offset": 0, "processor": math.floor},
-    {"color": "#00ff00", "mult": 70, "div": 100, "offset": 0, "processor": math.ceil},
+    {"color": "red", "mult": 3/10, "offset": 0, "processor": math.floor},
+    {"color": "#00ff00", "mult": 7/10, "offset": 0, "processor": math.ceil},
 ]
 
 
@@ -32,7 +31,6 @@ def make_graph(rules: list[RuleData], start: int = 0, end: int = 100) -> str:
         for rule in rules:
             value = float(number)
             value *= rule["mult"]
-            value /= rule["div"]
             value += rule["offset"]
             result = rule["processor"](value)
             graph += f'    {number} -> {result} [color="{rule["color"]}"];\n'
