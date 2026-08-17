@@ -53,6 +53,41 @@ def board_graph(
     return graph
 
 
+def snake_and_ladders(board_spaces: int, special_tiles: dict[int, int] | None = None) -> str:
+    if special_tiles is None:
+        special_tiles = {
+            1: 38,
+            4: 14,
+            8: 30,
+            21: 42,
+            28: 76,
+            32: 10,
+            36: 6,
+            48: 26,
+            50: 67,
+            62: 18,
+            71: 92,
+            80: 99,
+            88: 24,
+            95: 56,
+            97: 78,
+        }
+    graph = ""
+    for number in range(board_spaces + 1):
+        if number in special_tiles:
+            continue
+        if number == board_spaces:
+            continue
+        for dice_roll in range(1, 7):
+            result = number + dice_roll
+            if result > board_spaces:
+                result = 2 * board_spaces - result
+            if result in special_tiles:
+                result = special_tiles[result]
+            graph += f'    {number} -> {result} [color="{COLORS[dice_roll - 1]}"];\n'
+    return graph
+
+
 def make_graph(nodes: str) -> str:
     graph: str = """digraph G {
     bgcolor="#4c4e6a"
@@ -68,7 +103,7 @@ def make_graph(nodes: str) -> str:
 
 
 def main() -> None:
-    nodes = board_graph(100)
+    nodes = snake_and_ladders(100)
     graph = make_graph(nodes)
     qtd = len([a for a in OUT_PATH.iterdir()])
     with open(OUT_PATH / f"output_{qtd}.dot", "w") as file:
